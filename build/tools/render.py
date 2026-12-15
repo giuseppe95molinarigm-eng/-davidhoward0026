@@ -29,7 +29,10 @@ def blocks_html(blocks):
     for b in blocks:
         k = b[0]
         if k == 'p':
-            cls = f' class="{b[2]}"' if b[2] else ''
+            c = b[2]
+            if b[1].startswith('<strong>') and not any(x in c for x in ('gloss', 'source')):
+                c = (c + ' leadp').strip()   # series of bold-lead paragraphs: flush left, no indent
+            cls = f' class="{c}"' if c else ''
             out.append(f'<p{cls}>{b[1]}</p>')
         elif k == 'h2':
             out.append(f'<h2>{b[1]}</h2>')
@@ -248,6 +251,8 @@ blockquote p{text-indent:0;text-align:left}
 p.script{margin-left:.2in;margin-right:.2in}
 p.note{font-size:9.6pt}
 p.gloss{text-indent:0;margin-bottom:6pt;text-align:left}
+p.leadp{text-indent:0;margin-top:5pt}
+p.leadp+p:not(.leadp){margin-top:5pt}
 p.source{text-indent:-.22in;margin-left:.22in;font-size:9pt;line-height:12.6pt;margin-bottom:4pt;text-align:left;hyphens:manual}
 '''
 
@@ -302,6 +307,8 @@ blockquote p{text-indent:0;text-align:left}
 .pause{text-align:center;text-indent:0;color:#666}
 p.script{margin-left:1em;margin-right:1em}
 p.gloss{text-indent:0;margin-bottom:.5em;text-align:left}
+p.leadp{text-indent:0;margin-top:.5em}
+.opener h1,.part-title h1{text-align:center}
 p.source{text-indent:-1.2em;margin-left:1.2em;font-size:.9em;margin-bottom:.4em;text-align:left}
 .fm-center{text-align:center;text-indent:0}
 .title-page{text-align:center;margin-top:25%}
