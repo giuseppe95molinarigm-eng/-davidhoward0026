@@ -22,7 +22,12 @@ LISTITEM_IDX = set(range(1787, 1793))        # Ponder 6 'Try This' typed as head
 BOLD_LEAD_IDX = set(range(455, 461)) | {1693, 1696, 1145} | set(range(1787, 1793)) | \
     set(range(1930, 1934)) | set(range(1948, 1952)) | set(range(1954, 1959)) | set(range(2438, 2443))
 BOLD_LEAD_TEXT = {492: 'Bonus: weekly check-in.'}
-TEXT_FIX = {1693: ('Spot a shimmer. • Spot a shimmer.', 'Spot a shimmer.')}
+TEXT_FIX = {1693: ('Spot a shimmer. • Spot a shimmer.', 'Spot a shimmer.'),
+            24: ('979–8–14048–874–1', '979-8-14048-874-1'),  # ISBN: standard hyphens
+            # author's revision (Dec 2026): "My Metaphysical Goal"
+            615: ('Free of political control.', 'Free of the pressure to fit in.'),
+            616: ('Free of programming.', 'Free of old programming.'),
+            617: ('And the knowledge that life is an experience, not a test.', 'And the peace of knowing that life is an\u00a0experience,\u00a0not\u00a0a\u00a0test.')}
 DROP_IDX = {41, 42}                          # photo + caption handled in front matter
 ORDERED_NUMIDS = {str(n) for n in range(2, 12)} | {'18', '28'}
 

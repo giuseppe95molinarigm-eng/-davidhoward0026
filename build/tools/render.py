@@ -347,7 +347,7 @@ def write_epub():
         fn = f'{n + 1:02d}_{s["id"]}.xhtml'
         idmap[s['id']] = fn
     # front matter
-    cr = ''.join(f'<p>{F[i]["h"]}</p>' for i in (13, 15, 17, 18, 20, 22, 24, 27, 29, 31, 33, 36) if i in F)
+    cr = ''.join(f'<p>{F[i]["h"]}</p>' for i in (13, 15, 17, 18, 20, 22, 27, 29, 31, 33, 36) if i in F)  # no paperback ISBN in the eBook
     ded = '<br/>'.join(F[i]['h'].strip() for i in (61, 62, 63, 64))
     files.append(('title.xhtml', 'Title Page', xhtml('Title Page', f'''<section class="title-page" epub:type="titlepage">
 <p class="tp-title">Take What<br/>Rings True</p><p class="tp-sub">{SUBTITLE}</p><p class="tp-author">{AUTHOR}</p></section>'''), None))
